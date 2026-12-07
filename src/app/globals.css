@@ -1,26 +1,148 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Mode Sore: Kertas Koran Hangat & Terakota Desa */
+  --canvas: #f7f1e5;
+  --surface: #fffdf8;
+  --surface-alt: #ede3d2;
+  --ink: #1c1917;
+  --ink-muted: #5c5349;
+  --border-strong: #1c1917;
+  --border-subtle: rgba(28, 25, 23, 0.14);
+  --shadow-ink: #1c1917;
+
+  --terracotta: #d94e28;
+  --terracotta-soft: #fbe5dc;
+  --pandan: #1f5e43;
+  --pandan-soft: #dcf0e5;
+  --kunyit: #eab308;
+  --kunyit-soft: #fef3c7;
+  --senja: #254d70;
+  --senja-soft: #e0ebf5;
+}
+
+[data-theme="night"] {
+  /* Mode Malam / Ronda: Arang Angkringan & Lampu Teplok */
+  --canvas: #141210;
+  --surface: #1f1b18;
+  --surface-alt: #2b2520;
+  --ink: #f5efe4;
+  --ink-muted: #b8aea0;
+  --border-strong: #4a4138;
+  --border-subtle: rgba(245, 239, 228, 0.12);
+  --shadow-ink: #090807;
+
+  --terracotta: #ee643e;
+  --terracotta-soft: rgba(238, 100, 62, 0.18);
+  --pandan: #38a169;
+  --pandan-soft: rgba(56, 161, 105, 0.18);
+  --kunyit: #f5b727;
+  --kunyit-soft: rgba(245, 183, 39, 0.16);
+  --senja: #6b9fd4;
+  --senja-soft: rgba(107, 159, 212, 0.16);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-border-strong: var(--border-strong);
+  --color-border-subtle: var(--border-subtle);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-soft: var(--terracotta-soft);
+  --color-pandan: var(--pandan);
+  --color-pandan-soft: var(--pandan-soft);
+  --color-kunyit: var(--kunyit);
+  --color-kunyit-soft: var(--kunyit-soft);
+  --color-senja: var(--senja);
+  --color-senja-soft: var(--senja-soft);
+
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Tactile Anti-Slop Surface Utilities */
+.card-tactile {
+  background-color: var(--surface);
+  border: 2px solid var(--border-strong);
+  box-shadow: 4px 4px 0px var(--shadow-ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.25s ease;
+}
+
+.card-tactile-interactive:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--shadow-ink);
+}
+
+.btn-tactile {
+  border: 2px solid var(--border-strong);
+  box-shadow: 3px 3px 0px var(--shadow-ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+
+.btn-tactile:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--shadow-ink);
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--shadow-ink);
+}
+
+/* Subtle dot paper texture */
+.bg-paper-dots {
+  background-image: radial-gradient(var(--border-subtle) 1.25px, transparent 1.25px);
+  background-size: 18px 18px;
+}
+
+/* Marquee animation for Info Desa ticker */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 36s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-alt);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
 }
